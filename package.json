@@ -1,0 +1,61 @@
+{
+  "name": "@davy121/opencode-intake",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that determines the objective, improves the prompt and presents the tasks for the user to approve before any work starts",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "intake",
+    "prompt",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "DavyMassoneto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DavyMassoneto/opencode-intake.git"
+  },
+  "homepage": "https://github.com/DavyMassoneto/opencode-intake#readme",
+  "bugs": {
+    "url": "https://github.com/DavyMassoneto/opencode-intake/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/entry.ts"
+  },
+  "imports": {
+    "#intake/*": "./src/*/index.ts"
+  },
+  "engines": {
+    "node": ">=26.14.0"
+  },
+  "files": [
+    "src",
+    "!src/**/tests",
+    "docs"
+  ],
+  "scripts": {
+    "format": "biome check --write .",
+    "lint": "biome ci .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "prepublishOnly": "npm run validate",
+    "validate": "npm run lint && npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.5.1",
+    "effect": "^4.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@opencode/plugin": "2.5.1",
+    "@types/node": "26.6.11",
+    "effect": "4.2.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
